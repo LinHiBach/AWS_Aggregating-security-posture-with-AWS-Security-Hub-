@@ -1,26 +1,38 @@
 # Aggregating Security Posture with AWS Security Hub
 
-Cloud Computing – Đợt 2, HK1 2026–2027. GVHD: Huỳnh Xuân Phụng.
+- **Nhóm chủ đề:** Security & Compliance  
+- **Môn học:** Cloud Computing – Đợt 2, HK1 2026–2027  
+- **Giảng viên hướng dẫn:** Huỳnh Xuân Phụng  
+- **Nhóm thực hiện:** `24110010` – `24110165` *(nhóm 2 sinh viên)*  
+- **Môi trường:** AWS Academy Learner Lab (`Account ID: 9453-8061-2572`, Region: `us-east-1`)
 
-## Trạng thái
+---
 
-Đang nghiên cứu Week 1. Sinh viên xác nhận chưa triển khai AWS. Không có score, findings, ảnh minh chứng hoặc số giờ thực tế được xác nhận.
+## Mục tiêu đồ án (4 tuần)
+Kích hoạt **AWS Security Hub CSPM** với các bộ tiêu chuẩn **FSBP** và **CIS**, tổng hợp findings từ **AWS Config**, **Amazon GuardDuty** và **Amazon Inspector** theo chuẩn **ASFF**, khắc phục tối thiểu **10 findings** (so sánh Security Score trước và sau), xây dựng **Custom Action → EventBridge → SNS (Email)**, đồng thời ghi nhận các controls không thể khắc phục do giới hạn IAM của AWS Learner Lab.
 
-## Hồ sơ
+---
 
-- `PROJECT_CONTEXT.md`: bối cảnh và quy tắc tiếp tục công việc.
-- `PROJECT_REQUIREMENTS.md`: yêu cầu và phân loại.
-- `PROJECT_PROGRESS.md`: tiến độ, việc tiếp theo.
-- `WEEK01_CHECKLIST.md`: checklist Week 1.
-- `ARCHITECTURE.md`: kiến trúc dự kiến và hướng dẫn vẽ.
-- `reports/week01.md`: khung báo cáo, phần cần bổ sung thực tế.
-- `EVIDENCE_LOG.md`, `IAM_LIMITATIONS.md`, `RESOURCE_INVENTORY.md`: mẫu theo dõi thực hành.
-- `WORKLOG.md`, `AI_USAGE.md`: nhật ký thực tế và AI.
-- `docs/STEP01.md`: bước thực hành đầu tiên.
-- `references/aws.md`: tài liệu chính thức đã đối chiếu.
+## Cấu trúc thư mục (Gọn nhẹ – Chuẩn nộp bài)
+```text
+project_aws/
+├── README.md                          # Tổng quan dự án
+├── WORKLOG.md                         # Nhật ký giờ làm việc hàng tuần (≥ 8h/tuần/SV)
+├── reports/
+│   └── week01.md                      # Báo cáo Week 1 đầy đủ (Lý thuyết, Kiến trúc, Tài nguyên, Minh chứng, IAM, AI)
+├── diagrams/
+│   └── architecture_4weeks.drawio     # Sơ đồ kiến trúc AWS (mở bằng app.diagrams.net để xuất PNG)
+└── evidence/                          # 7 ảnh minh chứng thực tế Week 1 (đủ Account ID, Region, thời gian)
+```
 
-## Cấu trúc mở rộng khi có dữ liệu
+---
 
-`diagrams/` chứa .drawio và bản xuất; `evidence/week01/` chứa ảnh thật; `docs/` chứa hướng dẫn cấu hình/cleanup; `src/` và `iac/` chỉ bổ sung khi có mã; `reports/` chứa báo cáo từng tuần.
-
-Git đã có trên máy. Chưa khởi tạo repository, chưa có remote hoặc commit. Không commit credentials, token, file .aws hay ảnh chứa thông tin xác thực. Không tự động push dữ liệu.
+## Tiến độ hiện tại — Week 1
+- **Hạ tầng nền tảng (`us-east-1`):**
+  - IAM: Xác minh `LabRole` & `LabInstanceProfile` có sẵn (không tạo IAM mới).
+  - VPC: `sechub-vpc` (`vpc-0812455e91a008f17`, `10.0.0.0/16`, không NAT Gateway).
+  - Security Group: `sechub-demo-sg` (`sg-087a3dd5560f7da37`, Inbound `SSH 22` từ `::/0` chuẩn bị test Week 2).
+  - Amazon S3: `sechub-config-945380612572` (chặn public) & `sechub-demo-945380612572` (tắt chặn public để test).
+  - Tags bắt buộc đã áp dụng: `Project=SecurityHubPosture`, `Owner=24110010-24110165`.
+- **Chi phí cuối buổi Week 1:** `Used $0 of $50` (xác minh lúc `21:58 10/12/2026`).
+- **Xem chi tiết báo cáo:** [reports/week01.md](reports/week01.md) | **Nhật ký làm việc:** [WORKLOG.md](WORKLOG.md)
