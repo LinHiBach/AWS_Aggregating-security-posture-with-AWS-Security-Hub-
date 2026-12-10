@@ -61,8 +61,8 @@
   - *Cấp Account (Global):* IAM (`LabRole`, `LabInstanceProfile`) đặt ngoài Region và VPC.
   - *Cấp Region (`us-east-1`, nằm NGOÀI VPC):* Security Hub CSPM (FSBP + CIS), AWS Config, GuardDuty, Inspector, EventBridge, SNS, CloudWatch, S3.
   - *Bên trong VPC (`sechub-vpc`, `10.0.0.0/16`):* 1 Public Subnet (`10.0.1.0/24`), Security Group `sechub-demo-sg`, và EC2 `t3.micro` (chỉ chạy khi kiểm thử ở Tuần 2–3).
-- **File sơ đồ nguồn:** `diagrams/architecture_4weeks.drawio` *(mở bằng `app.diagrams.net` để kiểm tra và xuất PNG)*.
-- `[Chèn ảnh diagrams/architecture_4weeks.png tại đây]`  
+- **File sơ đồ nguồn:** `diagrams/architecture_4weeks.drawio` *(đã chuẩn hóa phân lớp Global / Region / VPC trên Draw.io và xuất PNG)*.
+- ![Kiến trúc tổng thể dự kiến 4 tuần](../diagrams/architecture_4weeks.png)  
   **Hình 1.** *Kiến trúc tổng thể dự kiến (4 tuần) của hệ thống tổng hợp tư thế bảo mật với AWS Security Hub trên AWS Learner Lab.*
 
 ---
