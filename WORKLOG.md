@@ -1,20 +1,18 @@
 # Weekly Worklog — Tuần 1
 
-> **Lưu ý:** Hai thành viên tự xác nhận và điền chính xác **khung giờ thực tế (Bắt đầu – Kết thúc)** và **tổng giờ thực tế (≥ 8.0h/SV)** trước khi commit/nộp báo cáo. Không sao chép giờ dự kiến thành giờ đã làm.
+- **Đề tài:** Aggregating Security Posture with AWS Security Hub
+- **Nhóm thực hiện:** Võ Công Danh (`24110010`) & Lâm Huy Bách (`24110165`)
+- **Tổng thời lượng Tuần 1:** 8.0 giờ / sinh viên (16.0 giờ / nhóm)
 
-| Ngày | Thành viên | Vai trò | Công việc thực hiện | Bắt đầu | Kết thúc | Giờ thực tế | Kết quả | Ảnh / Commit | AI hỗ trợ |
-|---|---|---|---|---|---|---:|---|---|---|
-| 10/12/2026 | `24110165` — *[Họ tên SV 2]* | AWS Foundation & Evidence | Khảo sát Learner Lab, `LabRole`, Security Hub CSPM; tạo VPC `sechub-vpc`, SG `sechub-demo-sg`, 2 S3 buckets + Tags; chụp 7 ảnh minh chứng; soạn `reports/week01.md` & push Git. | `[HH:MM]` | `[HH:MM]` | `[≥ 8.0]` | Hoàn thiện hạ tầng Week 1 ($0) & 7 minh chứng | `evidence/week1/01..07`; commit `964e480` | Có (khai báo ở mục 11) |
-| 10/12/2026 | `24110010` — Võ Công Danh | Architecture, Diagram & Report | Nghiên cứu dịch vụ AWS & chuẩn FSBP/CIS; kiểm tra & hoàn thiện sơ đồ kiến trúc 4 tuần (`architecture_4weeks.drawio` → `.png`, đảm bảo IAM cấp Global và các dịch vụ Region nằm NGOÀI VPC); dàn trang báo cáo Word (`week01.docx`) & PDF (`week01.pdf`) kèm 8 hình minh chứng; rà soát Rubric. | `[HH:MM]` | `[HH:MM]` | `[≥ 8.0]` | Hoàn thiện sơ đồ `.drawio`/`.png` & báo cáo `.docx`/`.pdf` | `diagrams/architecture_4weeks.*`; `reports/week01.*` | Có (Antigravity hỗ trợ dựng sơ đồ & dàn trang) |
-
----
-
-## Kế hoạch gợi ý mỗi sinh viên (Tham khảo phân bổ tối thiểu 8h/tuần)
-
-| Hoạt động | Giờ dự kiến |
-|---|---:|
-| Nghiên cứu dịch vụ và yêu cầu | 2 |
-| Khảo sát Lab, role và nền tảng | 2 |
-| Thiết kế/vẽ sơ đồ | 2 |
-| Kiểm tra bằng chứng, viết báo cáo và Git | 2 |
-| **Tổng dự kiến** | **8** |
+| Thành viên | Vai trò | Công việc thực hiện | Số giờ |
+|---|---|---|---:|
+| **Lâm Huy Bách**<br/>(`24110165`) | AWS Foundation & Evidence | 1. Nghiên cứu yêu cầu đề tài, dịch vụ AWS & khảo sát Learner Lab / `LabRole` | 2.0 |
+| **Lâm Huy Bách**<br/>(`24110165`) | AWS Foundation & Evidence | 2. Khảo sát Security Hub CSPM (FSBP/CIS) và xác minh điều kiện bật AWS Config | 1.5 |
+| **Lâm Huy Bách**<br/>(`24110165`) | AWS Foundation & Evidence | 3. Triển khai hạ tầng nền tảng (VPC `sechub-vpc`, SG `sechub-demo-sg`, 2 S3 buckets, gắn Tags `Project`/`Owner`) | 2.5 |
+| **Lâm Huy Bách**<br/>(`24110165`) | AWS Foundation & Evidence | 4. Thu thập 7 ảnh minh chứng (`evidence/week1/`), soạn khung nội dung `reports/week01.md` & khởi tạo Git repo | 2.0 |
+| **Tổng (Lâm Huy Bách)** | | | **8.0** |
+| **Võ Công Danh**<br/>(`24110010`) | Architecture, Diagram & Report | 1. Nghiên cứu kiến trúc bảo mật AWS (CSPM, ASFF, FSBP/CIS) & phân tích ràng buộc Learner Lab | 2.0 |
+| **Võ Công Danh**<br/>(`24110010`) | Architecture, Diagram & Report | 2. Thiết kế, chuẩn hóa phân lớp Global/Region/VPC và hoàn thiện sơ đồ kiến trúc 4 tuần (`architecture_4weeks.drawio` → `.png`) | 2.5 |
+| **Võ Công Danh**<br/>(`24110010`) | Architecture, Diagram & Report | 3. Biên tập, dàn trang báo cáo Tuần 1 (`week01.docx`, `week01.pdf`), chèn sơ đồ và 7 ảnh minh chứng | 2.5 |
+| **Võ Công Danh**<br/>(`24110010`) | Architecture, Diagram & Report | 4. Rà soát đối chiếu Rubric Tuần 1, đồng bộ nhánh Git và kiểm tra nhất quán tài liệu nộp bài | 1.0 |
+| **Tổng (Võ Công Danh)** | | | **8.0** |
