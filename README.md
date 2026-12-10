@@ -3,7 +3,9 @@
 - **Môn học:** Cloud Computing – Đợt 2, HK1 2026–2027
 - **Nhóm chủ đề:** Security & Compliance
 - **GVHD:** Huỳnh Xuân Phụng
-- **Thành viên:** 24110010, 24110165
+- **Thành viên:**
+  - Lâm Huy Bách – 24110165
+  - Võ Công Danh – 24110010
 - **Môi trường:** AWS Learner Lab (`us-east-1`)
 
 ## Giới thiệu
