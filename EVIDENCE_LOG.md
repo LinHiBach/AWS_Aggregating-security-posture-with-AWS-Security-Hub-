@@ -7,7 +7,7 @@
 
 | Mã ảnh | File trong `evidence/` | Thời gian chụp (UTC+07:00) | Account ID / Region | Nội dung xác minh thực tế | Đáp ứng yêu cầu | Trạng thái |
 |---|---|---|---|---|---|---|
-| **W1-01** | `W1-01_lab-status.png` *(chưa lưu)* | `[Bổ sung]` | Learner Lab | Trang Learner Lab chấm xanh + Budget (`Used $X of $50`) + đồng hồ taskbar | Môi trường / chi phí | ⏳ Chụp cuối buổi |
+| **W1-01** | `evidence/W1-01_lab-status.jpg` | `2026-12-10 21:58` | AWS Academy Learner Lab | Chấm xanh **AWS**, Budget **`Used $0 of $50`**, còn `02:43` phiên, không lộ credentials | Môi trường / chi phí cuối buổi | ✅ Đạt 10/10 |
 | **W1-02** | `evidence/W1-03_labrole-profile.png` | Chưa có taskbar *(Role created 20:41)* | `9453-8061-2572` / IAM `Global` | `LabRole` (`arn:aws:iam::945380612572:role/LabRole`), `LabInstanceProfile`, 7 managed policies | W1-04 (IAM LabRole) | ✅ Đã xem *(nên chụp lại có taskbar)* |
 | **W1-03** | `evidence/W1-04_securityhub-survey.png` | `2026-12-10 20:57` | `9453-8061-2572` / `us-east-1` | Khảo sát Security Hub v2 landing page (chưa bật) | Khảo sát dịch vụ | ✅ Đạt 10/10 |
 | **W1-04** | `evidence/W1-06_cspm-before-enable.png` | `2026-12-10 20:59` | `9453-8061-2572` / `us-east-1` | Khảo sát `Enable AWS Security Hub CSPM`: xác nhận điều kiện bật AWS Config & standards **FSBP v1.0.0**, **CIS v1.2.0 / v1.4.0 / v3.0.0 / v5.0.0** | W1-01 / W1-02 | ✅ Đạt 10/10 |

@@ -142,7 +142,7 @@ Theo mô hình trách nhiệm chung của AWS:
 ## 7. Kết quả thực hành & Minh chứng Week 1
 *(Đối chiếu chi tiết tại `EVIDENCE_LOG.md`)*
 
-- **Hình 2 (W1-01):** `[Chèn evidence/W1-01_lab-status.png — Trạng thái AWS Learner Lab & Budget cuối buổi]`
+- **Hình 2 (W1-01):** `evidence/W1-01_lab-status.jpg` — *Tại 21:58 ngày 10/12/2026 (UTC+07:00), trạng thái AWS Academy Learner Lab chấm xanh sẵn sàng, ngân sách hiển thị `Used $0 of $50` sau khi hoàn tất toàn bộ Foundation Week 1 (không chạy EC2/NAT/dịch vụ tính phí).*
 - **Hình 3 (W1-02):** `evidence/W1-03_labrole-profile.png` — *Quan sát `LabRole` (`arn:aws:iam::945380612572:role/LabRole`) và `LabInstanceProfile` với 7 managed policies sẵn có tại Account `9453-8061-2572` (IAM Global). Đáp ứng yêu cầu sử dụng `LabRole`, không tạo IAM Role mới.*
 - **Hình 4 (W1-03):** `evidence/W1-04_securityhub-survey.png` — *Tại 20:57 ngày 10/12/2026 (UTC+07:00), khảo sát trang Security Hub v2 tại Account `9453-8061-2572`, Region `us-east-1` trước khi kích hoạt.*
 - **Hình 5 (W1-04):** `evidence/W1-06_cspm-before-enable.png` — *Tại 20:59 ngày 10/12/2026 (UTC+07:00), khảo sát trang `Enable AWS Security Hub CSPM` tại `us-east-1`: xác nhận điều kiện bắt buộc bật AWS Config và sự sẵn sàng của chuẩn FSBP v1.0.0 cùng CIS v1.2.0 / v1.4.0 / v3.0.0 / v5.0.0.*
