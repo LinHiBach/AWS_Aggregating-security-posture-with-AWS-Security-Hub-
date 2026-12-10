@@ -1,0 +1,16 @@
+# Ignore duplicate double-extension screenshots (clean copies live in evidence/)
+*.png.png
+
+# Never commit AWS credentials, keys, or secrets
+*.pem
+*.ppk
+.aws/
+credentials
+.env
+*.secret
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
