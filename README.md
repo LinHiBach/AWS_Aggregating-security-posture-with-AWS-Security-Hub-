@@ -22,7 +22,8 @@ project_aws/
 │   └── week01.md                      # Báo cáo Week 1 đầy đủ (Lý thuyết, Kiến trúc, Tài nguyên, Minh chứng, IAM, AI)
 ├── diagrams/
 │   └── architecture_4weeks.drawio     # Sơ đồ kiến trúc AWS (mở bằng app.diagrams.net để xuất PNG)
-└── evidence/                          # 7 ảnh minh chứng thực tế Week 1 (đủ Account ID, Region, thời gian)
+└── evidence/
+    └── week1/                         # 7 ảnh minh chứng Week 1 + README.md tóm tắt minh chứng
 ```
 
 ---

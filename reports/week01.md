@@ -80,17 +80,17 @@
 
 ---
 
-## 7. Minh chứng thực tế Week 1 (Thư mục `evidence/`)
+## 7. Minh chứng thực tế Week 1 (Thư mục `evidence/week1/`)
 
 | Hình | File minh chứng | Thời gian (UTC+07:00) | Account ID / Region | Kết quả xác minh |
 |---|---|---|---|---|
-| **Hình 2** | `evidence/W1-01_lab-status.jpg` | `10/12/2026 21:58` | AWS Academy Learner Lab | Chấm xanh **AWS**, Budget **`Used $0 of $50`**, không lộ credentials |
-| **Hình 3** | `evidence/W1-03_labrole-profile.png` | Phiên `10/12/2026` *(Created 20:41)* | `9453-8061-2572` / IAM `Global` | Xác nhận `LabRole` & `LabInstanceProfile` có sẵn, 7 policies |
-| **Hình 4** | `evidence/W1-04_securityhub-survey.png` | `10/12/2026 20:57` | `9453-8061-2572` / `us-east-1` | Khảo sát trang Security Hub v2 trước khi kích hoạt |
-| **Hình 5** | `evidence/W1-06_cspm-before-enable.png` | `10/12/2026 20:59` | `9453-8061-2572` / `us-east-1` | Xác nhận yêu cầu bật AWS Config & standards **FSBP v1.0.0**, **CIS v1.2.0 / v1.4.0 / v3.0.0 / v5.0.0** |
-| **Hình 6** | `evidence/W1-05_foundation-vpc-tags.jpg` | `10/12/2026 21:29` | `9453-8061-2572` / `us-east-1` | `sechub-vpc` (`vpc-0812455e91a008f17`, `Available`) + tab **Tags** (`Project`, `Owner`) |
-| **Hình 7** | `evidence/W1-07_foundation-sg.jpg` | `10/12/2026 21:34` | `9453-8061-2572` / `us-east-1` | `sechub-demo-sg` (`sg-087a3dd5560f7da37`) thuộc `sechub-vpc`, Inbound `SSH 22` từ `::/0` |
-| **Hình 8** | `evidence/W1-08_foundation-s3.jpg` | `10/12/2026 21:40` | `9453-8061-2572` / `us-east-1` | 2 S3 Buckets (`sechub-config-945380612572` & `sechub-demo-945380612572`) tại `us-east-1` |
+| **Hình 2** | `evidence/week1/01-lab-status.jpg` | `10/12/2026 21:58` | AWS Academy Learner Lab | Chấm xanh **AWS**, Budget **`Used $0 of $50`**, không lộ credentials |
+| **Hình 3** | `evidence/week1/02-iam-labrole.png` | Phiên `10/12/2026` *(Created 20:41)* | `9453-8061-2572` / IAM `Global` | Xác nhận `LabRole` & `LabInstanceProfile` có sẵn, 7 policies |
+| **Hình 4** | `evidence/week1/03-securityhub-survey.png` | `10/12/2026 20:57` | `9453-8061-2572` / `us-east-1` | Khảo sát trang Security Hub v2 trước khi kích hoạt |
+| **Hình 5** | `evidence/week1/04-cspm-before-enable.png` | `10/12/2026 20:59` | `9453-8061-2572` / `us-east-1` | Xác nhận yêu cầu bật AWS Config & standards **FSBP v1.0.0**, **CIS v1.2.0 / v1.4.0 / v3.0.0 / v5.0.0** |
+| **Hình 6** | `evidence/week1/05-vpc-and-tags.jpg` | `10/12/2026 21:29` | `9453-8061-2572` / `us-east-1` | `sechub-vpc` (`vpc-0812455e91a008f17`, `Available`) + tab **Tags** (`Project`, `Owner`) |
+| **Hình 7** | `evidence/week1/06-security-group.jpg` | `10/12/2026 21:34` | `9453-8061-2572` / `us-east-1` | `sechub-demo-sg` (`sg-087a3dd5560f7da37`) thuộc `sechub-vpc`, Inbound `SSH 22` từ `::/0` |
+| **Hình 8** | `evidence/week1/07-s3-buckets.jpg` | `10/12/2026 21:40` | `9453-8061-2572` / `us-east-1` | 2 S3 Buckets (`sechub-config-945380612572` & `sechub-demo-945380612572`) tại `us-east-1` |
 
 ---
 
