@@ -17,7 +17,7 @@ Mục tiêu của đồ án là dùng **AWS Security Hub CSPM** trên AWS Learne
 3. Ghi lại điểm bảo mật ban đầu (**Initial Security Score**), tự sửa (**remediate**) ít nhất **10 findings**, đo lại điểm sau khi sửa (**Post-remediation Security Score**) và ghi chú lại những mục không sửa được do giới hạn quyền IAM của Learner Lab.
 4. Làm luồng gửi cảnh báo qua email: **Security Hub Custom Action → Amazon EventBridge → Amazon SNS (Email)**.
 
-**Công việc nhóm làm trong Tuần 1:** Tìm hiểu các dịch vụ AWS liên quan, lên kiến trúc dự kiến cho 4 tuần, vẽ sơ đồ kiến trúc, kiểm tra tài khoản Learner Lab & `LabRole`, tạo sẵn hạ tầng cơ bản (VPC, Security Group, 2 S3 buckets), gắn đủ tag `Project` và `Owner`, giữ chi phí ở mức `$0` và chụp 7 ảnh minh chứng thực tế.
+**Công việc nhóm làm trong Tuần 1:** Tìm hiểu các dịch vụ AWS liên quan, lên kiến trúc dự kiến cho 4 tuần, vẽ sơ đồ kiến trúc, kiểm tra tài khoản Learner Lab & `LabRole`, tạo sẵn hạ tầng cơ bản (VPC, Security Group, 2 S3 buckets), gắn tag `Project` và `Owner`, kiểm tra ngân sách Learner Lab hiển thị `Used $0 of $50` tại thời điểm kết thúc buổi và chụp 7 ảnh minh chứng thực tế.
 
 ---
 
@@ -37,7 +37,7 @@ Mục tiêu của đồ án là dùng **AWS Security Hub CSPM** trên AWS Learne
   - *Security Control:* Từng tiêu chí kiểm tra nhỏ trong bộ chuẩn (ví dụ kiểm tra Security Group có mở port 22 ra `0.0.0.0/0` hay `::/0` không).
   - *Security Finding:* Cảnh báo trả về khi kiểm tra tài nguyên, có mức độ (`CRITICAL`, `HIGH`, `MEDIUM`, `LOW`, `INFORMATIONAL`) và trạng thái (`NEW`, `NOTIFIED`, `RESOLVED`, `SUPPRESSED`).
   - *ASFF (AWS Security Finding Format):* Định dạng JSON chung để Security Hub đọc được findings từ nhiều dịch vụ khác nhau (Config, GuardDuty, Inspector).
-  - *Security Score:* Tỷ lệ phần trăm số control đạt (`PASSED`) trên tổng số control đã đánh giá (`PASSED + FAILED`).
+  - *Security Score:* Tỷ lệ phần trăm số control đạt (`PASSED`) trên tổng số control được tính điểm (`PASSED + FAILED + UNKNOWN`; không tính các control `NO DATA`, `NOT AVAILABLE` hoặc bị tắt).
 - **Quy trình xử lý:** Quét phát hiện (Detect) → Gom về Security Hub (Aggregate) → Xem mức độ ưu tiên (Triage) → Sửa lỗi hoặc ghi chú nếu Lab chặn quyền (Remediate/Document) → Kiểm tra lại điểm số (Verify).
 
 ---
@@ -47,12 +47,12 @@ Mục tiêu của đồ án là dùng **AWS Security Hub CSPM** trên AWS Learne
 | Dịch vụ | Công dụng chính | Lý do nhóm chọn dùng | Lưu ý / Giới hạn trong Learner Lab |
 |---|---|---|---|
 | **AWS Security Hub (CSPM)** | Gom findings dạng ASFF về một chỗ, chấm điểm theo chuẩn FSBP/CIS và cho phép tạo Custom Action. | Là dịch vụ trung tâm của đề tài; nhận dữ liệu từ Config, GuardDuty, Inspector rồi đẩy sự kiện Custom Action sang EventBridge. | Một số mục liên quan tới Root Account, IAM Password Policy hay Organizations không sửa được do Lab khóa quyền. |
-| **AWS Config** | Ghi lại lịch sử thay đổi cấu hình tài nguyên vào S3 và chạy rule kiểm tra tuân thủ. | **Bắt buộc phải bật** thì Security Hub CSPM mới chấm điểm được các control của FSBP & CIS. | Có tính phí theo số lượng thay đổi cấu hình (CI); dùng lại `LabRole` có sẵn. |
+| **AWS Config** | Ghi lại lịch sử thay đổi cấu hình tài nguyên vào S3 và chạy rule kiểm tra tuân thủ. | **Bắt buộc phải bật** thì Security Hub CSPM mới chấm điểm được các control của FSBP & CIS. | Có tính phí theo số lượng thay đổi cấu hình (CI); dự kiến dùng `LabRole` hoặc cơ chế recorder được Lab cho phép (cần xác minh thực tế ở Tuần 2). |
 | **Amazon GuardDuty** | Tự đọc CloudTrail, VPC Flow Logs, DNS logs để phát hiện hành vi đáng ngờ (không cần cài agent). | Bổ sung phát hiện mối đe dọa theo thời gian thực và tự gửi finding về Security Hub. | Trong lab ít lưu lượng thật nên tuần 2 sẽ dùng chức năng *Generate sample findings* để test. |
 | **Amazon Inspector** | Quét lỗ hổng CVE hệ điều hành/gói phần mềm trên EC2 thông qua SSM Agent. | Kiểm tra bảo mật tầng OS trên EC2 và tự đẩy danh sách lỗ hổng về Security Hub. | EC2 cần ở trạng thái `Running` và gắn `LabInstanceProfile`; nhớ Stop cuối buổi để khỏi tốn tiền. |
 | **Amazon EventBridge** | Nhận sự kiện theo luật (Event Pattern) và chuyển tiếp sang dịch vụ đích. | Bắt đúng sự kiện khi mình bấm Custom Action trên Security Hub rồi kích hoạt SNS gửi mail. | Nhớ kiểm tra policy của SNS Topic để cho phép `events.amazonaws.com` gọi `sns:Publish`. |
 | **Amazon SNS** | Gửi thông báo cảnh báo về email đã đăng ký. | Làm đầu ra cho luồng Custom Action để nhóm nhận được email chi tiết finding. | Dùng giao thức Email là chính (SMS thường bị giới hạn trong môi trường Lab). |
-| **CloudWatch & Hạ tầng nền (VPC, IAM `LabRole`, S3)** | CloudWatch xem log/metric của EventBridge, SNS (Tuần 3); VPC chứa tài nguyên test; `LabRole` cấp quyền; S3 lưu Config và làm bucket test. | Đúng chuẩn kiến trúc AWS và tuân thủ quy định không tạo IAM mới của Learner Lab. | Không tạo NAT Gateway để giữ chi phí tuần 1 ở mức `$0`. |
+| **CloudWatch & Hạ tầng nền (VPC, IAM `LabRole`, S3)** | CloudWatch xem log/metric của EventBridge, SNS (Tuần 3); VPC chứa tài nguyên test; `LabRole` cấp quyền; S3 lưu Config và làm bucket test. | Đúng chuẩn kiến trúc AWS và tuân thủ quy định không tạo IAM mới của Learner Lab. | Không tạo NAT Gateway để tránh phát sinh chi phí giờ không cần thiết trong Tuần 1. |
 
 ---
 
@@ -70,13 +70,15 @@ Mục tiêu của đồ án là dùng **AWS Security Hub CSPM** trên AWS Learne
 ## 6. Hạ tầng nền tảng đã tạo trong Tuần 1
 - **Tag dùng chung cho các tài nguyên:** `Project = SecurityHubPosture` | `Owner = 24110010-24110165`.
 
-| STT | Dịch vụ | Tên / ID tài nguyên | Region | Cấu hình đã làm | Tags | Chi phí Week 1 |
+| STT | Dịch vụ | Tên / ID tài nguyên | Region | Cấu hình & phạm vi minh chứng hiện tại | Tags | Trạng thái chi phí |
 |---|---|---|---|---|---|---|
-| 1 | IAM | `LabRole` (`arn:aws:iam::945380612572:role/LabRole`) & `LabInstanceProfile` | Global | Role có sẵn của Learner Lab (7 policies, có `AmazonSSMManagedInstanceCore`) | Mặc định Lab | $0 |
-| 2 | VPC | `sechub-vpc` (`vpc-0812455e91a008f17`) | `us-east-1` | CIDR `10.0.0.0/16`, 1 Public Subnet, IGW, Main RT `rtb-0eda16dd505849183`, **không tạo NAT Gateway** | `Project`, `Owner`, `Name` | $0 |
-| 3 | Security Group | `sechub-demo-sg` (`sg-087a3dd5560f7da37`) | `us-east-1` | Thuộc `sechub-vpc`; cố tình mở Inbound `SSH TCP 22` từ `::/0` để tuần 2 test finding | `Project`, `Owner` | $0 |
-| 4 | Amazon S3 | `sechub-config-945380612572` | `us-east-1` | General purpose, **bật đủ 4 mục Block Public Access** (dùng lưu dữ liệu AWS Config ở Tuần 2) | `Project`, `Owner` | $0 |
-| 5 | Amazon S3 | `sechub-demo-945380612572` | `us-east-1` | General purpose, cố tình **tắt Block Public Access** để tạo finding S3 ở Tuần 2 (bucket trống) | `Project`, `Owner` | $0 |
+| 1 | IAM | `LabRole` (`arn:aws:iam::945380612572:role/LabRole`) & `LabInstanceProfile` | Global | Role có sẵn của Learner Lab (7 policies, có `AmazonSSMManagedInstanceCore`) — xác minh qua `02-iam-labrole.png` | Mặc định Lab | Budget hiển thị `Used $0 of $50` lúc `21:58` |
+| 2 | VPC | `sechub-vpc` (`vpc-0812455e91a008f17`) | `us-east-1` | CIDR `10.0.0.0/16`, Main RT `rtb-0eda16dd505849183`, **không tạo NAT Gateway** (ảnh `05-vpc-and-tags.jpg` xác nhận VPC Details & Tags; chưa chụp riêng Resource map cho Subnet/IGW) | `Project`, `Owner`, `Name` (đã có ảnh) | Budget hiển thị `Used $0 of $50` lúc `21:58` |
+| 3 | Security Group | `sechub-demo-sg` (`sg-087a3dd5560f7da37`) | `us-east-1` | Thuộc `sechub-vpc`; mở Inbound `SSH TCP 22` từ `::/0` để tuần 2 test finding (`06-security-group.jpg`) | Đã nhập khi tạo (chưa chụp riêng tab Tags) | Budget hiển thị `Used $0 of $50` lúc `21:58` |
+| 4 | Amazon S3 | `sechub-config-945380612572` | `us-east-1` | General purpose (dự kiến lưu AWS Config ở Tuần 2; ảnh `07-s3-buckets.jpg` mới xác nhận danh sách bucket tại `us-east-1`, sẽ chụp thêm tab Permissions/Tags ở Tuần 2) | Đã nhập khi tạo (chưa chụp riêng tab Properties) | Budget hiển thị `Used $0 of $50` lúc `21:58` |
+| 5 | Amazon S3 | `sechub-demo-945380612572` | `us-east-1` | General purpose (bucket mẫu test compliance ở Tuần 2; ảnh `07-s3-buckets.jpg` mới xác nhận danh sách bucket tại `us-east-1`, sẽ chụp thêm tab Permissions/Tags ở Tuần 2) | Đã nhập khi tạo (chưa chụp riêng tab Properties) | Budget hiển thị `Used $0 of $50` lúc `21:58` |
+
+*(Ghi chú chi phí: Số liệu `Used $0 of $50` trong `01-lab-status.jpg` là mức ngân sách hiển thị trên Learner Lab tại thời điểm chụp `21:58 ngày 10/12/2026`, không khẳng định chi phí kế toán tức thời do có thể có độ trễ cập nhật.)*
 
 ---
 
@@ -95,15 +97,15 @@ Mục tiêu của đồ án là dùng **AWS Security Hub CSPM** trên AWS Learne
 ---
 
 ## 8. Giới hạn của AWS Learner Lab gặp phải ở Tuần 1
-- **Lỗi gặp thực tế:** Khi mở trang chi tiết `vpc-0812455e91a008f17` (Hình 6, lúc 21:29 ngày 10/12/2026), phần *Route 53 Resolver DNS Firewall rule groups* báo `Failed to load rule groups` do tài khoản `LabRole`/`voclabs` không có quyền này. Lỗi này không ảnh hưởng đến phần Security Hub của nhóm.
+- **Hiện tượng ghi nhận thực tế:** Khi mở trang chi tiết `vpc-0812455e91a008f17` (Hình 6, lúc 21:29 ngày 10/12/2026), phần *Route 53 Resolver DNS Firewall rule groups* hiển thị `Failed to load rule groups`. Hiện nhóm chưa xác minh nguyên nhân cụ thể (có thể liên quan giới hạn quyền hoặc dịch vụ không khả dụng trong Learner Lab); hiện tượng này không ảnh hưởng đến phần Security Hub của nhóm và sẽ tiếp tục theo dõi nếu cần.
 - Những control không thể sửa khi bật FSBP/CIS (như bật MFA cho Root, đổi IAM Password Policy, Organizations...) nhóm sẽ tiếp tục ghi lại ở Tuần 2–3.
 
 ---
 
 ## 9. Kế hoạch các tuần tiếp theo
-- **Tuần 2:** Bật AWS Config Recorder (`LabRole` + `sechub-config-945380612572`), bật GuardDuty (+ *Generate sample findings*), tạo EC2 `t3.micro` (`LabInstanceProfile`) để bật Inspector, bật Security Hub CSPM (FSBP v1.0.0 + CIS) và chụp lại **Initial Security Score**.
+- **Tuần 2:** Kiểm chứng quyền và bật AWS Config Recorder (dự kiến dùng `LabRole` hoặc cơ chế được Learner Lab hỗ trợ + `sechub-config-945380612572`), bật GuardDuty (+ *Generate sample findings*), tạo EC2 `t3.micro` (`LabInstanceProfile`) để bật Inspector, bật Security Hub CSPM (FSBP v1.0.0 + CIS) và chụp lại **Initial Security Score**.
 - **Tuần 3:** Tạo luồng **Custom Action → EventBridge Rule → SNS Topic (Email)**, theo dõi CloudWatch Metrics, sửa ít nhất **10 findings** và ghi lại danh sách control bị Learner Lab chặn quyền.
-- **Tuần 4:** Chụp lại **Post-remediation Security Score**, kiểm tra lại toàn bộ hệ thống, xem chi phí trên Cost Explorer rồi dọn dẹp tài nguyên, hoàn thiện báo cáo cuối kỳ và quay video demo ≤ 10 phút.
+- **Tuần 4:** Chụp lại **Post-remediation Security Score**, kiểm tra lại toàn bộ hệ thống, ghi nhận chi phí cuối kỳ qua Learner Lab Budget (và Cost Explorer nếu được cấp quyền) rồi dọn dẹp tài nguyên, hoàn thiện báo cáo cuối kỳ và quay video demo ≤ 10 phút.
 
 ---
 
