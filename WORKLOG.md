@@ -13,6 +13,6 @@
 | **Tổng (Lâm Huy Bách)** | | | **8.0** |
 | **Võ Công Danh**<br/>(`24110010`) | Vẽ sơ đồ kiến trúc & làm báo cáo | 1. Tìm hiểu cách Security Hub gom findings (ASFF), các chuẩn FSBP/CIS và mấy giới hạn của Learner Lab | 2.0 |
 | **Võ Công Danh**<br/>(`24110010`) | Vẽ sơ đồ kiến trúc & làm báo cáo | 2. Chỉnh lại sơ đồ kiến trúc 4 tuần trên Draw.io (`architecture_4weeks.drawio`), tách rõ IAM ở Global và các dịch vụ vùng ra ngoài VPC, rồi xuất ảnh PNG | 2.5 |
-| **Võ Công Danh**<br/>(`24110010`) | Vẽ sơ đồ kiến trúc & làm báo cáo | 3. Chuyển nội dung báo cáo tuần 1 sang Word, chèn sơ đồ kiến trúc cùng 7 ảnh minh chứng và xuất file PDF | 2.5 |
-| **Võ Công Danh**<br/>(`24110010`) | Vẽ sơ đồ kiến trúc & làm báo cáo | 4. Dò lại các mục nộp bài theo rubric tuần 1, gộp thay đổi trên Git với bạn cùng nhóm và push bản hoàn chỉnh | 1.0 |
+| **Võ Công Danh**<br/>(`24110010`) | Vẽ sơ đồ kiến trúc & làm báo cáo | 3. Biên tập và hoàn thiện báo cáo Tuần 1 dạng Markdown (`reports/week01.md`), gắn link sơ đồ kiến trúc và 7 ảnh minh chứng trong `evidence/week1/` | 2.5 |
+| **Võ Công Danh**<br/>(`24110010`) | Vẽ sơ đồ kiến trúc & làm báo cáo | 4. Dò lại các mục nộp bài theo rubric tuần 1, dọn file không cần thiết trên repo, gộp thay đổi trên Git và nộp bản Markdown lên website | 1.0 |
 | **Tổng (Võ Công Danh)** | | | **8.0** |
