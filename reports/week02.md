@@ -61,6 +61,7 @@ Chi tiết đầy đủ trong [evidence/week2/README.md](../evidence/week2/READM
 7. `evidence/week2/07-finding-sg-ssh.jpg` — Finding `HIGH / FAILED` trên `sechub-demo-sg` (SSH `::/0`) & các findings đầu tiên (`17/12/2026 13:41`)
 8. `evidence/week2/08-ec2-running.jpg` — EC2 `sechub-demo-ec2` (`i-0bc7bd287faee0fe0`, `t3.micro`) `Running` (`17/12/2026 13:46`)
 9. `evidence/week2/09-ec2-stopped.jpg` — EC2 `sechub-demo-ec2` đã `Stopped` cuối buổi (`17/12/2026 13:48`)
+10. `evidence/week2/10-lab-budget-end-w2.jpg` — Đã `End Lab` cuối buổi (`Ended AWS Lab Successfully`), ngân sách Learner Lab hiển thị `Used $0 of $50` tại thời điểm chụp (`17/12/2026 13:51`)
 
 ---
 
