@@ -1,0 +1,15 @@
+# Evidence Tuần 2
+
+Mỗi ảnh chụp màn hình đều thể hiện rõ Account ID (`9453-8061-2572`), Region (`us-east-1` / N. Virginia) và thời gian chụp (`UTC+07:00`).
+
+| File | Nội dung | Thời gian | Người chụp |
+|---|---|---|---|
+| `01-aws-config-enabled.jpg` | AWS Config → Settings: `Recording is on` (Continuous, 766 loại tài nguyên), delivery bucket `sechub-config-945380612572` | 17/12/2026 12:42 | 24110165 |
+| `02-securityhub-enabled.jpg` | Security Hub CSPM → Summary ngay sau khi kích hoạt 2 chuẩn `FSBP v1.0.0` và `CIS v1.4.0` | 17/12/2026 13:05 | 24110165 |
+| `03-guardduty-findings.jpg` | Amazon GuardDuty → Findings: đã bật GuardDuty và chạy *Generate sample findings* (479 findings) | 17/12/2026 13:08 | 24110165 |
+| `04-sechub-integrations.jpg` | Security Hub CSPM → Integrations: xác nhận tích hợp `GuardDuty` ở trạng thái `Connected` | 17/12/2026 13:33 | 24110165 |
+| `05-inspector-iam-limit.jpg` | Amazon Inspector v2 → lỗi giới hạn IAM Learner Lab: thiếu quyền `inspector2:BatchGetAccountStatus` | 17/12/2026 13:27 | 24110165 |
+| `06-initial-security-score.jpg` | Security Hub CSPM → Summary: ghi nhận **Initial Security Score = 36%** (`18 Passed` / `32 Failed`) và danh sách tài nguyên nhiều findings nhất | 17/12/2026 13:42 | 24110165 |
+| `07-finding-sg-ssh.jpg` | Security Hub CSPM → Findings: phát hiện finding `HIGH / FAILED` trên **`sechub-demo-sg`** (mở SSH `::/0`) cùng các findings EC2, EBS, SSM, IAM, VPC | 17/12/2026 13:41 | 24110165 |
+| `08-ec2-running.jpg` | EC2 → Instances: `sechub-demo-ec2` (`i-0bc7bd287faee0fe0`, `t3.micro`, `us-east-1a`, gắn `LabInstanceProfile`) trạng thái `Running` (`3/3 checks passed`) | 17/12/2026 13:46 | 24110165 |
+| `09-ec2-stopped.jpg` | EC2 → Instances: đã dừng `sechub-demo-ec2` (`Stopped`) cuối buổi để tiết kiệm chi phí Learner Lab | 17/12/2026 13:48 | 24110165 |
