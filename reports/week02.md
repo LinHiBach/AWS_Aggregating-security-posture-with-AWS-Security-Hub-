@@ -6,7 +6,7 @@
 **Giảng viên hướng dẫn:** Huỳnh Xuân Phụng  
 **Nhóm thực hiện:** Võ Công Danh (`24110010`) và Lâm Huy Bách (`24110165`)  
 **Môi trường triển khai:** AWS Academy Learner Lab — Account ID: `9453-8061-2572`, Region: `us-east-1` (US East - N. Virginia)  
-**Thời gian báo cáo:** Tuần 2 (`11/12/2026` – `17/12/2026`)
+**Thời gian báo cáo:** Tuần 2 (`11/12/2026` – `18/12/2026`)
 
 ---
 
@@ -21,7 +21,7 @@
 
 ### a) AWS Config Recorder & S3 Bucket Policy (`01-aws-config-enabled.jpg`, `12-s3-config-permissions.jpg`)
 - Kiểm chứng thực tế: `LabRole` không có trust policy cho `config.amazonaws.com` nên không hiển thị trong danh sách *Existing roles*; nhóm sử dụng **`Create AWS Config service-linked role`** được AWS Learner Lab cấp phép (`Service linked role created successfully`).
-- Cấu hình S3 Bucket Policy cho `sechub-config-945380612572` (giữ `Block all public access: On`, cấp quyền `s3:GetBucketAcl`, `s3:ListBucket`, `s3:PutObject` cho `config.amazonaws.com` với điều kiện `AWS:SourceAccount = 945380612572`).
+- Cấu hình S3 Bucket Policy cho `sechub-config-945380612572` (giữ `Block all public access: On`, cấp quyền cho dịch vụ AWS Config `AWSConfigBucketPermissionsCheck` và ghi delivery vào bucket, xác minh hoạt động qua trạng thái `Recording is on`). *(Lưu ý: tab Permissions/Tags của bucket mẫu `sechub-demo-945380612572` sẽ được chụp đầy đủ trước/sau khi khắc phục `S3.8` ở Tuần 3).*
 - Kích hoạt Customer Managed Recorder ở chế độ **Continuous recording** (`Recording is on`, 766 loại tài nguyên mặc định).
 - *Ghi chú kỹ thuật về Override:* AWS Config mặc định loại trừ 4 loại tài nguyên IAM toàn cục (`Override settings: 4`, gồm `AWS IAM Policy`, `AWS IAM User`...) để tối ưu chi phí Configuration Items; điều này giải thích cảnh báo `Config.1` trên thanh thông báo của Security Hub và sẽ được cân nhắc khi đánh giá các control IAM ở Tuần 3.
 
@@ -48,7 +48,7 @@
 
 ### d) Hoàn thiện VPC, EC2 `t3.micro` & Giới hạn IAM của Amazon Inspector (`05-inspector-iam-limit.jpg`, `08-ec2-running.jpg`, `09-ec2-stopped.jpg`, `11-vpc-resource-map.jpg`, `13-ec2-security-labrole.jpg`)
 - Bổ sung Public Subnet `sechub-public-subnet-1` (`subnet-0d71de53c31bcff94`, `10.0.1.0/24`, `us-east-1a`), Internet Gateway `sechub-igw` và route `0.0.0.0/0 → sechub-igw` trên `rtb-0eda16dd505849183` (xác minh qua `11-vpc-resource-map.jpg`).
-- Khởi chạy EC2 **`sechub-demo-ec2`** (`i-0bc7bd287faee0fe0`, `t3.micro`, `8 GiB gp3`, `IMDSv2: Required`, gắn **`LabRole`/`LabInstanceProfile`** và `sechub-demo-sg`, xác minh qua `08-ec2-running.jpg` & `13-ec2-security-labrole.jpg`), sau đó **Stop instance (`Stopped`)** cuối buổi (`09-ec2-stopped.jpg`) và kiểm tra ngân sách Learner Lab hiển thị `Used $0 of $50` tại thời điểm kết thúc phiên (`10-lab-budget-end-w2.jpg`).
+- Khởi chạy EC2 **`sechub-demo-ec2`** (`i-0bc7bd287faee0fe0`, `t3.micro`, `8 GiB gp3`, `IMDSv2: Required`, gắn **`LabRole`/`LabInstanceProfile`** và `sechub-demo-sg`, xác minh qua `08-ec2-running.jpg` & `13-ec2-security-labrole.jpg`), sau đó **Stop instance (`Stopped`)** cuối phiên trưa (`09-ec2-stopped.jpg`, `13:48`) và `End Lab` với ngân sách hiển thị `Used $0 of $50` (`10-lab-budget-end-w2.jpg`, `13:51`). *(Lưu ý timeline: phiên tối `23:45–23:55 ngày 17/12` nhóm mở lại Lab ngắn để chụp bổ sung Initial Security Score sau khi hoàn tất quét cùng VPC Resource map/S3 Policy/EC2 Security/GuardDuty findings, do Learner Lab tự start EC2 khi mở phiên nên `Launch time` trên ảnh `13` hiển thị `23:46`, sau khi chụp xong nhóm đã Stop EC2 và End Lab).*
 - **Giới hạn IAM Learner Lab ghi nhận thực tế đối với Amazon Inspector v2:** Khi truy cập trang `Activate Inspector` lúc `13:27 ngày 17/12/2026` (`05-inspector-iam-limit.jpg`), AWS Console báo lỗi thiếu quyền:
   > `Unable to determine account status due to insufficient permissions. Add the following permissions to this account: inspector2:BatchGetAccountStatus`
   - Nhóm tuân thủ quy định không vượt quyền IAM và ghi nhận đây là hạn chế chính thức của AWS Academy Learner Lab; phạm vi tổng hợp findings trong đồ án tập trung vào **AWS Config + Security Hub CSPM (FSBP/CIS) + Amazon GuardDuty**.
@@ -70,13 +70,13 @@ Chi tiết đầy đủ trong [evidence/week2/README.md](../evidence/week2/READM
 | 3 | `EC2.2` — VPC default security groups should not allow inbound or outbound traffic | MEDIUM | Default SG của `sechub-vpc` & default VPC | Xóa toàn bộ inbound/outbound rules mặc định của Default SG |
 | 4 | `EC2.7` — EBS default encryption should be enabled | MEDIUM | Region `us-east-1` | Bật *Always encrypt new EBS volumes* trong EC2 Settings |
 | 5 | `EC2.6` — VPC flow logging should be enabled in all VPCs | MEDIUM | `sechub-vpc` (`vpc-0812455e91a008f17`) | Bật VPC Flow Logs đẩy về CloudWatch Logs (dùng `LabRole`) |
-| 6 | `S3.1` / `S3.8` — S3 Block Public Access should be enabled | HIGH / MEDIUM | `sechub-demo-945380612572` | Bật đủ 4 tùy chọn *Block all public access* |
-| 7 | `S3.5` — S3 buckets should require requests to use SSL | MEDIUM | `sechub-demo-945380612572` & `sechub-config-945380612572` | Thêm Statement `Deny` khi `aws:SecureTransport = false` |
-| 8 | `S3.14` — S3 buckets should have versioning enabled | MEDIUM | `sechub-demo-945380612572` | Bật *Bucket Versioning* trong S3 Properties |
-| 9 | `EC2.9` — EC2 instances should not have a public IPv4 address | HIGH | `sechub-demo-ec2` (`i-0bc7bd287faee0fe0`) | Tắt auto-assign public IP hoặc thay thế bằng cấu hình private / terminate sau khi test |
-| 10 | Xử lý & cập nhật workflow status (`RESOLVED`/`SUPPRESSED`) cho các sample findings từ GuardDuty trong Security Hub | HIGH / MEDIUM | GuardDuty `[SAMPLE]` findings | Phân loại, gửi thử qua Custom Action → SNS và cập nhật workflow status |
+| 6 | `S3.1` — S3 general purpose buckets should have block public access settings enabled (Account-level) | MEDIUM | Account `945380612572` | Bật *Block Public Access settings for this account* trong Amazon S3 |
+| 7 | `S3.8` — S3 general purpose buckets should block public access (Bucket-level) | HIGH | `sechub-demo-945380612572` | Bật đủ 4 tùy chọn *Block all public access* và chụp minh chứng Before/After |
+| 8 | `S3.5` — S3 buckets should require requests to use SSL | MEDIUM | `sechub-demo-945380612572` & `sechub-config-945380612572` | Thêm Statement `Deny` khi `aws:SecureTransport = false` |
+| 9 | `S3.14` — S3 buckets should have versioning enabled | MEDIUM | `sechub-demo-945380612572` | Bật *Bucket Versioning* trong S3 Properties |
+| 10 | `EC2.9` — EC2 instances should not have a public IPv4 address | HIGH | `sechub-demo-ec2` (`i-0bc7bd287faee0fe0`) | Tắt auto-assign public IP hoặc thay thế bằng cấu hình private / terminate sau khi test |
 
-*(Các controls dự kiến không thể sửa do giới hạn IAM Learner Lab sẽ tiếp tục kiểm chứng và ghi nhận riêng: Amazon Inspector v2 `inspector2:BatchGetAccountStatus`, `IAM.7` Password Policy, Root Account MFA, AWS Organizations.)*
+*(Ngoài 10 controls khắc phục cấu hình trên để tăng Security Score, nhóm sẽ thực hiện triage vận hành — kiểm thử Custom Action → SNS và cập nhật workflow status `NOTIFIED`/`RESOLVED` cho các GuardDuty `[SAMPLE]` findings. Các controls dự kiến không thể sửa do giới hạn IAM Learner Lab sẽ tiếp tục kiểm chứng và ghi nhận riêng: Amazon Inspector v2 `inspector2:BatchGetAccountStatus`, `IAM.7` Password Policy, Root Account MFA, AWS Organizations.)*
 
 ### b) Kế hoạch triển khai Tuần 3
 1. **Xây dựng luồng cảnh báo tự động:** Tạo SNS Topic (xác nhận email) → tạo Security Hub Custom Action (`SendToSNS`) → tạo EventBridge Rule khớp ARN Custom Action trỏ về SNS → test kích hoạt trên finding thật và chụp ảnh email cảnh báo + CloudWatch Metrics của EventBridge/SNS.
