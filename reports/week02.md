@@ -60,13 +60,40 @@ Chi tiết đầy đủ trong [evidence/week2/README.md](../evidence/week2/READM
 
 ---
 
-## 4. Kế hoạch Tuần 3
+## 4. Danh sách mục tiêu ≥ 10 Findings khắc phục ở Tuần 3 & Kế hoạch Tuần 3
+
+### a) Danh sách dự kiến ≥ 10 findings cần xử lý (Remediation Plan)
+| STT | Finding / Control | Mức độ | Tài nguyên liên quan | Phương án khắc phục ở Tuần 3 |
+|---:|---|---|---|---|
+| 1 | `EC2.19` — Security groups should only allow unrestricted incoming traffic for authorized ports | HIGH | `sechub-demo-sg` (`sg-087a3dd5560f7da37`) | Xóa rule `SSH TCP 22` mở `::/0` hoặc thu hẹp về IP cụ thể |
+| 2 | `SSM.4` — SSM documents should have the block public sharing setting enabled | CRITICAL | Account `945380612572` | Bật *Block public sharing* trong AWS Systems Manager → Documents |
+| 3 | `EC2.2` — VPC default security groups should not allow inbound or outbound traffic | MEDIUM | Default SG của `sechub-vpc` & default VPC | Xóa toàn bộ inbound/outbound rules mặc định của Default SG |
+| 4 | `EC2.7` — EBS default encryption should be enabled | MEDIUM | Region `us-east-1` | Bật *Always encrypt new EBS volumes* trong EC2 Settings |
+| 5 | `EC2.6` — VPC flow logging should be enabled in all VPCs | MEDIUM | `sechub-vpc` (`vpc-0812455e91a008f17`) | Bật VPC Flow Logs đẩy về CloudWatch Logs (dùng `LabRole`) |
+| 6 | `S3.1` / `S3.8` — S3 Block Public Access should be enabled | HIGH / MEDIUM | `sechub-demo-945380612572` | Bật đủ 4 tùy chọn *Block all public access* |
+| 7 | `S3.5` — S3 buckets should require requests to use SSL | MEDIUM | `sechub-demo-945380612572` & `sechub-config-945380612572` | Thêm Statement `Deny` khi `aws:SecureTransport = false` |
+| 8 | `S3.14` — S3 buckets should have versioning enabled | MEDIUM | `sechub-demo-945380612572` | Bật *Bucket Versioning* trong S3 Properties |
+| 9 | `EC2.9` — EC2 instances should not have a public IPv4 address | HIGH | `sechub-demo-ec2` (`i-0bc7bd287faee0fe0`) | Tắt auto-assign public IP hoặc thay thế bằng cấu hình private / terminate sau khi test |
+| 10 | Xử lý & cập nhật workflow status (`RESOLVED`/`SUPPRESSED`) cho các sample findings từ GuardDuty trong Security Hub | HIGH / MEDIUM | GuardDuty `[SAMPLE]` findings | Phân loại, gửi thử qua Custom Action → SNS và cập nhật workflow status |
+
+*(Các controls dự kiến không thể sửa do giới hạn IAM Learner Lab sẽ tiếp tục kiểm chứng và ghi nhận riêng: Amazon Inspector v2 `inspector2:BatchGetAccountStatus`, `IAM.7` Password Policy, Root Account MFA, AWS Organizations.)*
+
+### b) Kế hoạch triển khai Tuần 3
 1. **Xây dựng luồng cảnh báo tự động:** Tạo SNS Topic (xác nhận email) → tạo Security Hub Custom Action (`SendToSNS`) → tạo EventBridge Rule khớp ARN Custom Action trỏ về SNS → test kích hoạt trên finding thật và chụp ảnh email cảnh báo + CloudWatch Metrics của EventBridge/SNS.
-2. **Khắc phục (Remediate) tối thiểu 10 findings:** Đóng SSH `::/0` trên `sechub-demo-sg`, xóa rule mặc định của Default Security Group, bật Block Public Access / HTTPS-only / Versioning cho `sechub-demo-945380612572`, bật SSM Block Public Sharing, bật Default EBS Encryption, bật VPC Flow Logs, xử lý workflow status cho sample findings GuardDuty...
-3. **Ghi nhận đầy đủ các controls không thể sửa do giới hạn IAM Learner Lab** (IAM Password Policy, Root MFA, Inspector v2...) và chụp **Post-remediation Security Score** so sánh với baseline `36%` (`FSBP 39%`, `CIS 18%`).
+2. **Thực hiện khắc phục (Remediate) ít nhất 10 findings** theo bảng trên, lưu script/CLI/JSON cấu hình vào Git.
+3. **Ghi nhận đầy đủ các controls bị chặn bởi Learner Lab IAM** và chụp **Post-remediation Security Score** so sánh với baseline `36%` (`FSBP 39%`, `CIS 18%`).
 
 ---
 
-## 5. Khai báo sử dụng công cụ AI
+## 5. Nhật ký làm việc Tuần 2 (Weekly Worklog — 8.0 giờ / thành viên)
+
+| Thành viên | Vai trò | Công việc đã làm | Số giờ |
+|---|---|---|---:|
+| **Lâm Huy Bách** (`24110165`) | Triển khai AWS cốt lõi & minh chứng | 1. Gắn S3 Bucket Policy cho `sechub-config-945380612572` & bật AWS Config Recorder (`Continuous`, Service-Linked Role) (2.0h)<br>2. Bật Security Hub CSPM (`FSBP v1.0.0`, `CIS v1.4.0`), bật GuardDuty (+ 479 sample findings) & xác minh findings trong Security Hub (2.0h)<br>3. Tạo `sechub-public-subnet-1`, `sechub-igw`, khởi chạy EC2 `sechub-demo-ec2` (`t3.micro`, `LabInstanceProfile`), kiểm chứng lỗi Inspector (`inspector2:BatchGetAccountStatus`) & Stop EC2 cuối buổi (2.5h)<br>4. Chụp 14 ảnh `evidence/week2/`, ghi nhận Initial Security Score (`36%`), viết báo cáo & push GitHub (1.5h) | **8.0** |
+| **Võ Công Danh** (`24110010`) | Phân tích findings, rà soát kỹ thuật & báo cáo | 1. Nghiên cứu chi tiết controls của FSBP v1.0.0 & CIS v1.4.0, phân loại nhóm sửa được vs. nhóm giới hạn Learner Lab IAM (2.5h)<br>2. Đối chiếu kết quả quét thực tế (`36%`: FSBP `39%`, CIS `18%`), lập bảng kế hoạch khắc phục ≥ 10 findings cho Tuần 3 (2.5h)<br>3. Rà soát 14 ảnh minh chứng (`evidence/week2/`), kiểm tra Account ID / Region / thời gian & tính chặt chẽ của `reports/week02.md` (2.0h)<br>4. Chuẩn bị kịch bản Custom Action → EventBridge → SNS cho Tuần 3, cập nhật `WORKLOG.md` & rà soát bản Markdown nộp website (1.0h) | **8.0** |
+
+---
+
+## 6. Khai báo sử dụng công cụ AI
 - **Công cụ đã dùng:** **Gemini (Google Antigravity)** hỗ trợ viết S3 Bucket Policy chuẩn cho AWS Config, phản biện kỹ thuật các lỗ hổng minh chứng Tuần 2 và rà soát trình bày báo cáo.
 - **Phần nhóm tự thực hiện:** Trực tiếp thao tác trên AWS Academy Learner Lab (`Account 9453-8061-2572`, `us-east-1`), cấu hình AWS Config, Security Hub CSPM, GuardDuty, VPC/Subnet/IGW/EC2, kiểm chứng giới hạn IAM Inspector v2, chụp đủ 14 ảnh minh chứng thực tế và dừng EC2 cuối buổi.

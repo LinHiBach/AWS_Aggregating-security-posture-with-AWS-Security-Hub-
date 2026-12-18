@@ -13,12 +13,12 @@
 
 ## Cấu trúc thư mục
 - `reports/week01.md`: Báo cáo tiến độ tuần 1
+- `reports/week02.md`: Báo cáo tiến độ tuần 2
 - `diagrams/`: Sơ đồ kiến trúc hệ thống
-- `evidence/week1/`: Ảnh minh chứng thực hành tuần 1
+- `evidence/week1/`: Ảnh minh chứng thực hành tuần 1 (7 ảnh)
+- `evidence/week2/`: Ảnh minh chứng thực hành tuần 2 (14 ảnh)
 - `WORKLOG.md`: Nhật ký công việc hàng tuần
 
-## Tiến độ Tuần 1
-- Kiểm tra `LabRole` và `LabInstanceProfile` trên AWS Learner Lab.
-- Khảo sát Security Hub và Security Hub CSPM tại region `us-east-1`.
-- Thiết lập hạ tầng nền gồm `sechub-vpc`, `sechub-demo-sg` và 2 S3 buckets (`sechub-config-945380612572`, `sechub-demo-945380612572`), gắn tag `Project` và `Owner`.
-- Hoàn thiện sơ đồ kiến trúc và báo cáo tuần 1.
+## Tiến độ thực hiện
+- **Tuần 1 (Đã duyệt):** Kiểm tra `LabRole`/`LabInstanceProfile`, khảo sát Security Hub CSPM, dựng hạ tầng nền (`sechub-vpc`, `sechub-demo-sg`, 2 S3 buckets, Tags `Project`/`Owner`), hoàn thiện sơ đồ kiến trúc và báo cáo tuần 1.
+- **Tuần 2:** Bật AWS Config Recorder (`sechub-config-945380612572`), bật Security Hub CSPM (`FSBP v1.0.0`, `CIS v1.4.0`), bật GuardDuty và xác minh `20+` findings đổ về Security Hub, hoàn thiện Public Subnet/IGW + EC2 `sechub-demo-ec2` (`t3.micro`, đã Stop cuối buổi), ghi nhận **Initial Security Score = 36%** (`FSBP 39%`, `CIS 18%`) và giới hạn IAM Amazon Inspector (`inspector2:BatchGetAccountStatus`).
