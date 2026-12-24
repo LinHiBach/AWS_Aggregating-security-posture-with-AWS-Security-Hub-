@@ -1,0 +1,98 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AWSConfigBucketPermissionsCheck",
+      "Effect": "Allow",
+      "Principal": {
+        "Service": "config.amazonaws.com"
+      },
+      "Action": "s3:GetBucketAcl",
+      "Resource": "arn:aws:s3:::sechub-config-945380612572",
+      "Condition": {
+        "StringEquals": {
+          "AWS:SourceAccount": "945380612572"
+        }
+      }
+    },
+    {
+      "Sid": "AWSConfigBucketExistenceCheck",
+      "Effect": "Allow",
+      "Principal": {
+        "Service": "config.amazonaws.com"
+      },
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::sechub-config-945380612572",
+      "Condition": {
+        "StringEquals": {
+          "AWS:SourceAccount": "945380612572"
+        }
+      }
+    },
+    {
+      "Sid": "AWSConfigBucketDelivery",
+      "Effect": "Allow",
+      "Principal": {
+        "Service": "config.amazonaws.com"
+      },
+      "Action": "s3:PutObject",
+      "Resource": "arn:aws:s3:::sechub-config-945380612572/AWSLogs/945380612572/Config/*",
+      "Condition": {
+        "StringEquals": {
+          "s3:x-amz-acl": "bucket-owner-full-control",
+          "AWS:SourceAccount": "945380612572"
+        }
+      }
+    },
+    {
+      "Sid": "AWSLogDeliveryWrite1",
+      "Effect": "Allow",
+      "Principal": {
+        "Service": "delivery.logs.amazonaws.com"
+      },
+      "Action": "s3:PutObject",
+      "Resource": "arn:aws:s3:::sechub-config-945380612572/AWSLogs/945380612572/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:SourceAccount": "945380612572",
+          "s3:x-amz-acl": "bucket-owner-full-control"
+        },
+        "ArnLike": {
+          "aws:SourceArn": "arn:aws:logs:us-east-1:945380612572:*"
+        }
+      }
+    },
+    {
+      "Sid": "AWSLogDeliveryAclCheck1",
+      "Effect": "Allow",
+      "Principal": {
+        "Service": "delivery.logs.amazonaws.com"
+      },
+      "Action": "s3:GetBucketAcl",
+      "Resource": "arn:aws:s3:::sechub-config-945380612572",
+      "Condition": {
+        "StringEquals": {
+          "aws:SourceAccount": "945380612572"
+        },
+        "ArnLike": {
+          "aws:SourceArn": "arn:aws:logs:us-east-1:945380612572:*"
+        }
+      }
+    },
+    {
+      "Sid": "AllowSSLRequestsOnly",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "s3:*",
+      "Resource": [
+        "arn:aws:s3:::sechub-config-945380612572",
+        "arn:aws:s3:::sechub-config-945380612572/*"
+      ],
+      "Condition": {
+        "Bool": {
+          "aws:SecureTransport": "false"
+        }
+      }
+    }
+  ]
+}

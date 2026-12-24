@@ -1,0 +1,7 @@
+{
+  "source": ["aws.securityhub"],
+  "detail-type": ["Security Hub Findings - Custom Action"],
+  "resources": [
+    "arn:aws:securityhub:us-east-1:945380612572:action/custom/SendToSNS"
+  ]
+}

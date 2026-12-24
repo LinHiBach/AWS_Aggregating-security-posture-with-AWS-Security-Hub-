@@ -36,3 +36,20 @@
 | **Võ Công Danh**<br/>(`24110010`) | Phân tích findings, biên tập báo cáo & kế hoạch Tuần 3 | 3. Rà soát bộ 14 ảnh minh chứng (`evidence/week2/`), kiểm tra chéo Account ID / Region / timeline 2 phiên (trưa & tối 17/12) và biên tập hoàn thiện `reports/week02.md` cùng `README.md` (18/12) | 2.0 |
 | **Võ Công Danh**<br/>(`24110010`) | Phân tích findings, biên tập báo cáo & kế hoạch Tuần 3 | 4. Hoàn thiện và đồng bộ `WORKLOG.md` Tuần 2 (8.0h/thành viên), kiểm tra điều kiện nộp bài Markdown theo rubric và commit cập nhật lên GitHub (18/12) | 1.5 |
 | **Tổng Tuần 2 (Võ Công Danh)** | | | **8.0** |
+
+---
+
+## Tuần 3 (19/12/2026 – 25/12/2026) — 8.0 giờ / bạn (16.0 giờ / nhóm)
+
+| Thành viên | Vai trò | Công việc đã làm | Số giờ |
+|---|---|---|---:|
+| **Lâm Huy Bách**<br/>(`24110165`) | Dựng cảnh báo SNS/EventBridge, Remediation 10 controls & minh chứng | 1. Tạo SNS Topic `sechub-alerts` (confirm email), Security Hub Custom Action `SendToSNS`, EventBridge Rule `sechub-custom-action-to-sns` (dùng resource-based policy né `iam:CreateRole`) và kiểm thử email ASFF + CloudWatch Metrics (24/12) | 2.0 |
+| **Lâm Huy Bách**<br/>(`24110165`) | Dựng cảnh báo SNS/EventBridge, Remediation 10 controls & minh chứng | 2. Thực hiện remediation nhóm EC2/VPC: `EC2.19` (đóng SSH `::/0`), `EC2.2` (xóa rules 2 Default SG), `EC2.7` (bật EBS default encryption), `EC2.6` (Flow Logs 2 VPC về S3), `EC2.9` (tắt auto-assign Public IPv4 & Stop EC2) (24/12 – 25/12) | 2.5 |
+| **Lâm Huy Bách**<br/>(`24110165`) | Dựng cảnh báo SNS/EventBridge, Remediation 10 controls & minh chứng | 3. Thực hiện remediation nhóm SSM/S3 & kiểm chứng IAM: `SSM.4`, `S3.1`, `S3.8`, `S3.5` (SSL policy 2 buckets), `S3.14` (Versioning 2 buckets), kiểm chứng lỗi `IAM.7` (`iam:UpdateAccountPasswordPolicy`) và Triage GuardDuty (25/12) | 2.0 |
+| **Lâm Huy Bách**<br/>(`24110165`) | Dựng cảnh báo SNS/EventBridge, Remediation 10 controls & minh chứng | 4. Chụp & sắp xếp 24 ảnh minh chứng trong `evidence/week3/`, lưu 3 file cấu hình JSON vào `configs/`, đo After Security Score (`83%`), End Lab (`Used $0.3 of $50`) và đẩy lên GitHub (25/12) | 1.5 |
+| **Tổng Tuần 3 (Lâm Huy Bách)** | | | **8.0** |
+| **Võ Công Danh**<br/>(`24110010`) | Thiết kế policy JSON, phân tích Before/After & hoàn thiện báo cáo Tuần 3 | 1. Soạn cấu hình JSON cho EventBridge Event Pattern (`SendToSNS`) và S3 SSL-only Bucket Policies (`sechub-demo` & `sechub-config`) đảm bảo giữ nguyên quyền AWS Config & Flow Logs (23/12 – 24/12) | 2.0 |
+| **Võ Công Danh**<br/>(`24110010`) | Thiết kế policy JSON, phân tích Before/After & hoàn thiện báo cáo Tuần 3 | 2. Đối chiếu kết quả đánh giá 10 controls trên Security Hub (`SSM.4`, `EC2.9`, `S3.8`, `S3.14` đã `Passed` vs. 6 controls chờ periodic rollup) và phân tích kỹ thuật sự thay đổi điểm `36% (18/50)` → `83% (320/376)` (25/12) | 2.5 |
+| **Võ Công Danh**<br/>(`24110010`) | Thiết kế policy JSON, phân tích Before/After & hoàn thiện báo cáo Tuần 3 | 3. Rà soát toàn bộ 24 ảnh minh chứng (`evidence/week3/`), biên tập `evidence/week3/README.md`, `reports/week03.md` và cập nhật `README.md` (25/12) | 2.0 |
+| **Võ Công Danh**<br/>(`24110010`) | Thiết kế policy JSON, phân tích Before/After & hoàn thiện báo cáo Tuần 3 | 4. Đồng bộ `WORKLOG.md` Tuần 3 (8.0h/thành viên), kiểm tra điều kiện nộp bài Markdown theo rubric và commit cập nhật lên GitHub (25/12) | 1.5 |
+| **Tổng Tuần 3 (Võ Công Danh)** | | | **8.0** |
