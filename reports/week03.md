@@ -56,6 +56,10 @@
 - **`IAM.7` — Account Password Policy (Tuần 3):** Khi thử cập nhật *Minimum password length = 14* tại **IAM → Account settings → Password policy**, AWS trả lỗi:
   > `User: arn:aws:sts::945380612572:assumed-role/voclabs/... is not authorized to perform: iam:UpdateAccountPasswordPolicy on resource: *`
 - **EventBridge Execution Role (Tuần 3):** Bị chặn `iam:CreateRole`; khắc phục hợp lệ bằng resource-based policy trên SNS Topic.
+- **Bài học xử lý giới hạn IAM trên Learner Lab:**
+  - *EventBridge → SNS:* Không dùng Execution role mặc định (`iam:CreateRole` bị chặn), chuyển sang resource-based policy trên SNS Topic (`sechub-alerts`) để EventBridge publish hợp lệ.
+  - *VPC Flow Logs (`EC2.6`):* Chọn đích lưu trữ là S3 bucket thay vì CloudWatch Logs để tránh yêu cầu tạo IAM role mới.
+  - *Account Password Policy (`IAM.7`):* Bị chặn `iam:UpdateAccountPasswordPolicy`, ghi nhận giới hạn môi trường Lab thay vì cố vượt quyền. Xem chi tiết các file cấu hình JSON tại [configs/README.md](../configs/README.md).
 
 ### b) So sánh Security Score (Before Tuần 2 vs. After Tuần 3)
 
